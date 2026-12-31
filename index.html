@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>William | Backend Developer</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #0b1120;
+            --surface: #111c2e;
+            --border: #243248;
+            --green: #38d996;
+            --text: #e5edf7;
+            --muted: #91a0b5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: rgba(11, 17, 32, .95);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+        }
+
+        .navbar-brand {
+            color: var(--green);
+            font-weight: 800;
+            font-size: 21px;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            color: var(--green);
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid #245a49;
+            background: #102a25;
+            color: var(--green);
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 68px);
+            font-weight: 800;
+            line-height: 1.12;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: var(--green);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 570px;
+            line-height: 1.8;
+        }
+
+        .btn-primary-custom {
+            background: var(--green);
+            color: #07150f;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-weight: 700;
+            border: none;
+            display: inline-block;
+            transition: .2s;
+        }
+
+        .btn-primary-custom:hover {
+            background: #25bd80;
+            color: #07150f;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-custom {
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 12px 23px;
+            border-radius: 7px;
+            display: inline-block;
+        }
+
+        .btn-outline-custom:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .code-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 2;
+            box-shadow: 0 20px 60px #0004;
+        }
+
+        .code-green {
+            color: var(--green);
+        }
+
+        .code-purple {
+            color: #c792ea;
+        }
+
+        .code-gray {
+            color: var(--muted);
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-label {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 35px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            margin-bottom: 40px;
+        }
+
+        .about-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .about-box p {
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .tech-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 17px;
+            text-align: center;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .tech-item:hover {
+            border-color: var(--green);
+            transform: translateY(-4px);
+        }
+
+        .tech-item small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            transition: .25s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--green);
+        }
+
+        .project-header {
+            height: 150px;
+            background: linear-gradient(135deg, #142d31, #17243b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-header span {
+            font-size: 42px;
+            color: var(--green);
+            font-weight: 800;
+            font-family: monospace;
+        }
+
+        .project-content {
+            padding: 24px;
+        }
+
+        .project-content h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-content p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 70px;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: #1b2b40;
+            color: #a9c2d7;
+            padding: 6px 9px;
+            font-size: 11px;
+            border-radius: 5px;
+            margin: 3px 2px;
+        }
+
+        .project-link {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .project-link:hover {
+            color: white;
+        }
+
+        .contact-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 45px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin: 20px auto 30px;
+            max-width: 550px;
+            line-height: 1.8;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: auto;
+                padding: 130px 0 70px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .code-card {
+                margin-top: 45px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .contact-box {
+                padding: 30px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">W.</a>
+
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                <li class="nav-item"><a class="nav-link" href="#tecnologias">Tecnologias</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- INICIO -->
+<section class="hero" id="inicio">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+                <span class="tag">● Desenvolvedor Backend</span>
+
+                <h1>
+                    Olá, sou<br>
+                    William <span class="highlight">Figueiredo.</span>
+                </h1>
+
+                <p>
+                    Desenvolvedor focado em Backend, criação de APIs
+                    REST, sistemas web e gerenciamento de bancos de dados.
+                    Transformando ideias em soluções funcionais.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="#projetos" class="btn-primary-custom">
+                        Ver projetos →
+                    </a>
+
+                    <a href="https://github.com/SEU-USUARIO"
+                        target="_blank" class="btn-outline-custom">
+                        GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="code-card">
+                    <div class="code-gray mb-3">
+                        // developer.php
+                    </div>
+
+                    <span class="code-purple">class</span>
+                    <span class="code-green">Developer</span>
+                    <br>
+                    {
+                    <div class="ps-3">
+                        <span class="code-purple">public string</span>
+                        $name = <span class="code-green">'William'</span>;
+                        <br>
+
+                        <span class="code-purple">public array</span>
+                        $skills = [
+                        <br>
+                        <div class="ps-3">
+                            <span class="code-green">'PHP'</span>,
+                            <br>
+                            <span class="code-green">'Laravel'</span>,
+                            <br>
+                            <span class="code-green">'MySQL'</span>,
+                            <br>
+                            <span class="code-green">'REST API'</span>
+                        </div>
+                        ];
+                        <br><br>
+
+                        <span class="code-purple">public function</span>
+                        <span class="code-green">build</span>()
+                        <br>
+                        {
+                        <div class="ps-3">
+                            <span class="code-purple">return</span>
+                            <span class="code-green">'Solutions'</span>;
+                        </div>
+                        }
+                    </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+    <div class="container">
+        <div class="section-label">01 / SOBRE MIM</div>
+        <h2 class="section-title">Conheça um pouco sobre mim.</h2>
+
+        <div class="row g-4 mt-2">
+            <div class="col-lg-8">
+                <div class="about-box">
+                    <h4 class="mb-3">Desenvolvimento e tecnologia.</h4>
+
+                    <p>
+                        Sou desenvolvedor com foco em Backend e
+                        desenvolvimento de sistemas web. Tenho interesse
+                        em construir aplicações organizadas, funcionais
+                        e com uma boa estrutura de código.
+                    </p>
+
+                    <p>
+                        Trabalho principalmente com PHP e Laravel,
+                        desenvolvendo sistemas CRUD, APIs REST,
+                        autenticação de usuários e integração com
+                        bancos de dados relacionais.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="about-box">
+                    <h4 class="mb-3">O que desenvolvo?</h4>
+
+                    <p>→ APIs REST</p>
+                    <p>→ Sistemas CRUD</p>
+                    <p>→ Autenticação e segurança</p>
+                    <p>→ Integração com bancos de dados</p>
+                    <p>→ Aplicações Web</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECNOLOGIAS -->
+<section id="tecnologias">
+    <div class="container">
+        <div class="section-label">02 / STACK</div>
+        <h2 class="section-title">Tecnologias e ferramentas.</h2>
+
+        <p class="section-description">
+            Ferramentas que utilizo no desenvolvimento de projetos.
+        </p>
+
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <div class="tech-item">PHP<small>Backend</small></div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="tech-item">Laravel<small>Framework</small></div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="tech-item">MySQL<small>Database</small></div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="tech-item">JavaScript<small>Programming</small></div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="tech-item">HTML5<small>Frontend</small></div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="tech-item">CSS3<small>Styling</small></div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="tech-item">Bootstrap<small>Framework CSS</small></div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="tech-item">Git<small>Version Control</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos">
+    <div class="container">
+        <div class="section-label">03 / PORTFÓLIO</div>
+        <h2 class="section-title">Projetos em destaque.</h2>
+
+        <p class="section-description">
+            Alguns projetos que desenvolvi utilizando diferentes
+            tecnologias e conceitos de desenvolvimento Backend.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- PROJETO 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="project-card">
+                    <div class="project-header">
+                        <span>SGE</span>
+                    </div>
+
+                    <div class="project-content">
+                        <h4>Sistema de Gestão Empresarial</h4>
+
+                        <p>
+                            Sistema para gerenciamento de clientes,
+                            estoque e finanças, com operações CRUD
+                            e integração com banco de dados.
+                        </p>
+
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Bootstrap</span>
+
+                        <br>
+
+                        <a href="LINK_REPOSITORIO_SGE"
+                            target="_blank" class="project-link">
+                            Ver repositório GitHub ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJETO 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="project-card">
+                    <div class="project-header">
+                        <span>API</span>
+                    </div>
+
+                    <div class="project-content">
+                        <h4>API de Gerenciamento de Vagas</h4>
+
+                        <p>
+                            API REST para cadastro, consulta,
+                            atualização e gerenciamento de vagas
+                            de emprego, com frontend independente.
+                        </p>
+
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">JavaScript</span>
+
+                        <br>
+
+                        <a href="LINK_REPOSITORIO_VAGAS"
+                            target="_blank" class="project-link">
+                            Ver repositório GitHub ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJETO 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="project-card">
+                    <div class="project-header">
+                        <span>REST</span>
+                    </div>
+
+                    <div class="project-content">
+                        <h4>API de Gerenciamento de Tarefas</h4>
+
+                        <p>
+                            API REST com operações CRUD,
+                            validação de dados, documentação
+                            e gerenciamento de tarefas.
+                        </p>
+
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Swagger</span>
+
+                        <br>
+
+                        <a href="LINK_REPOSITORIO_TAREFAS"
+                            target="_blank" class="project-link">
+                            Ver repositório GitHub ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJETO 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="project-card">
+                    <div class="project-header">
+                        <span>AUTH</span>
+                    </div>
+
+                    <div class="project-content">
+                        <h4>Autenticação com Laravel Sanctum</h4>
+
+                        <p>
+                            Projeto de autenticação utilizando
+                            Laravel Sanctum, API Backend e
+                            frontend separado com JavaScript.
+                        </p>
+
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">Sanctum</span>
+                        <span class="tech-tag">JavaScript</span>
+
+                        <br>
+
+                        <a href="LINK_REPOSITORIO_SANCTUM"
+                            target="_blank" class="project-link">
+                            Ver repositório GitHub ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJETO 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="project-card">
+                    <div class="project-header">
+                        <span>DB</span>
+                    </div>
+
+                    <div class="project-content">
+                        <h4>API de Nutrição</h4>
+
+                        <p>
+                            Aplicação com API para consulta
+                            e gerenciamento de informações
+                            nutricionais armazenadas no banco.
+                        </p>
+
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">MySQL</span>
+
+                        <br>
+
+                        <a href="LINK_REPOSITORIO_NUTRICAO"
+                            target="_blank" class="project-link">
+                            Ver repositório GitHub ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+    <div class="container">
+        <div class="contact-box">
+            <div class="section-label">04 / CONTATO</div>
+
+            <h2 class="section-title">
+                Vamos conversar?
+            </h2>
+
+            <p>
+                Estou aberto a oportunidades profissionais,
+                novos projetos e conexões com pessoas da área
+                de tecnologia.
+            </p>
+
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+
+                <a href="https://github.com/SEU-USUARIO"
+                    target="_blank" class="btn-primary-custom">
+                    GitHub ↗
+                </a>
+
+                <a href="https://www.linkedin.com/in/SEU-USUARIO/"
+                    target="_blank" class="btn-outline-custom">
+                    LinkedIn ↗
+                </a>
+
+                <a href="mailto:SEU-EMAIL"
+                    class="btn-outline-custom">
+                    E-mail ↗
+                </a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        © 2026 William Figueiredo.
+        Desenvolvido com HTML, CSS e Bootstrap.
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
